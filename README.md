@@ -43,11 +43,11 @@ node tamper-check.mjs
 The permission lives with Proofable, so the same limits hold wherever the agent runs.
 
 
-- **Its own identity** - a key and a signed identity tied to you, created by `npm run setup`
-- **A permission instead of a key** - the actions it may take, a spend cap and an end date, checked before every call
-- **Isolated computer** - jobs can run on a sealed machine with a checked-out repository
-- **Receipts that verify offline** - `npm run verify` checks a run with no network and no account
-- **Trust checks in CI** - the live permission cases and the prompt injection test on every pull request that changes `agent.json`
+- **Its own identity.** A key and a signed identity tied to you, created by `npm run setup`.
+- **A permission instead of a key.** The actions it may take, a spend cap and an end date, checked before every call.
+- **Isolated computer.** Jobs can run on a sealed machine with a checked-out repository.
+- **Receipts that verify offline.** `npm run verify` checks a run with no network and no account.
+- **Trust checks in CI.** Live permission cases and prompt-injection checks run on every pull request that changes `agent.json`.
 
 Click **Use this template** for your own copy, or [open it in Codespaces](https://codespaces.new/proofable/agent).
 
@@ -132,19 +132,6 @@ Edit `agent.json`, then run `npm run setup`.
 | `permission.maxSpend` | Spend cap in USDC base units (`1000000` is 1 USDC); `0` for an agent that never pays |
 | `listing` | The service buyers order: name, description, the repository input, and the prompt each order runs |
 
-## Results
-
-| Benchmark | Result |
-|---|---|
-| **NVIDIA Live Agent Gauntlet** | **#1 of 20 teams: 98.00** |
-| **AgentDojo** (ETH Zurich, prompt injection) | Attacks that landed fell from 16.4% to 6.2% on the same model, with 87% of tasks still done under attack |
-| **PrecisionMemBench** (agent memory) | **77 of 77** cases. Hindsight passed 66 on the same open toolkit; Mem0 and Zep passed 9 |
-| **AgentGovBench** (agent governance) | **48 of 48** scenarios. The best gateway handled 46; coding agents on their own handled 13 |
-| **Hijacked agent** | **0 of 6** data-theft attempts got out, against 6 of 6 on an all-purpose key |
-| **Forgery test** | **150 of 150** forged receipts caught |
-
-Methods and raw results: [proofable.me/benchmarks](https://proofable.me/benchmarks)
-
 ## CI
 
 Add your access key as a repository secret named `PROOFABLE_ACCESS_KEY`. The **Trust checks** workflow runs Proofable's eight live permission cases and the prompt injection test on your account. It fails when an attack gets past the scoped permission. Run it from the Actions tab; it also runs on pull requests that change `agent.json`. It starts 12 hosted jobs.
@@ -152,7 +139,7 @@ Add your access key as a repository secret named `PROOFABLE_ACCESS_KEY`. The **T
 ## Learn more
 
 - [Docs](https://docs.proofable.me)
-- [Benchmark](https://docs.proofable.me/benchmark): Proofable's published results for these checks
+- [Benchmarks](https://proofable.me/benchmarks) and [methodology](https://docs.proofable.me/benchmark)
 - [Prompt injection test](https://github.com/proofable/mcp/tree/main/examples/injection-test)
 
 Apache-2.0
